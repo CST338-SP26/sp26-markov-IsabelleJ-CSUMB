@@ -1,6 +1,7 @@
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Random;
 import java.util.Scanner;
 
 public class Markov {
@@ -17,7 +18,14 @@ public class Markov {
     }
 
     public String getSentence() {
-        return null;
+        StringBuilder sb = new StringBuilder();
+        String currentWord = randomWord(BEGINS_SENTENCE);
+        while (!endsWithPunctuation(currentWord)) {
+            sb.append(currentWord).append(" ");
+            currentWord = randomWord(currentWord);
+        }
+        sb.append(currentWord);
+        return sb.toString();
     }
 
     public void addFromFile(String filename) {
@@ -40,11 +48,24 @@ public class Markov {
             temp = words.get(BEGINS_SENTENCE);
             temp.add(word);
             words.put(BEGINS_SENTENCE,temp);
+        } else {
+            if (words.get(prevWord) != null) {
+                temp = words.get(prevWord);
+                temp.add(word);
+                words.put(prevWord, temp);
+            } else {
+                temp = new ArrayList<>();
+                temp.add(word);
+                words.put(prevWord, temp);
+            }
         }
+        prevWord = word;
     }
 
     String randomWord(String word) {
-        return null;
+        Random rand = new Random();
+        ArrayList<String> temp = words.get(word);
+        return temp.get(rand.nextInt(temp.size()));
     }
 
     public String toString() {
