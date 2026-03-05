@@ -69,7 +69,7 @@ public class Markov {
     }
 
     public String toString() {
-        return null;
+        return words.toString();
     }
 
     HashMap<String, ArrayList<String>> getWords() {
@@ -90,7 +90,17 @@ public class Markov {
     }
 
     public static boolean endsWithPunctuation(String word) {
-        return false;
+        try {
+            for(int i = 0; i < PUNCTUATION_MARKS.length(); i++) {
+                if (word.endsWith(String.valueOf(PUNCTUATION_MARKS.charAt(i)))) {
+                    return true;
+                }
+            }
+            return false;
+        } catch ( Exception e) {
+            System.out.println(word + "\nerror!!!");
+            return false;
+        }
     }
 
         }
