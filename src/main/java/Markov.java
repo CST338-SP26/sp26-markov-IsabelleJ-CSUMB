@@ -65,7 +65,7 @@ public class Markov {
     String randomWord(String word) {
         Random rand = new Random();
         ArrayList<String> temp = words.get(word);
-        return temp.get(rand.nextInt(temp.size()));
+        return temp.get(Math.abs(rand.nextInt(temp.size())));
     }
 
     public String toString() {
@@ -77,12 +77,19 @@ public class Markov {
     }
 
     void addLine(String words) {
-        StringBuilder sb = new StringBuilder();
+        String temp;
         if (!(words.isEmpty())) {
             for (int i = 0; i < words.length(); i++) {
-                if (words.charAt(i) != ' ') {
-                    sb.append(words.substring(i,words.indexOf(" ", i+1)+1));
-                    addWord(sb.toString());
+                if (words.charAt(i) != ' ' && !words.substring(i, i + 1).equals("\n") && !words.substring(i, i + 1).equals("\t")) {
+                    if(words.indexOf(" ",i) != -1) {
+                        temp = (words.substring(i,words.indexOf(" ", i)));
+                    } else {
+                        temp = words.substring(i);
+                        addWord(temp);
+                        break;
+                    }
+
+                    addWord(temp);
                     i = words.indexOf(" ", i+1);
                 }
             }
