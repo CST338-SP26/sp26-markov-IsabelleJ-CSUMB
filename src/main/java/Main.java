@@ -1,6 +1,7 @@
 public class Main {
     public static void main(String[] args) {
         Markov markov = new Markov();
+        markov.addFromFile("helloThere.txt");
         markov.addFromFile("spam.txt");
         markov.addFromFile("cloudy.txt");
         markov.addFromFile("phrases.txt");
